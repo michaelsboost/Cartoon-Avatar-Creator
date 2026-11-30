@@ -1,0 +1,126 @@
+<div x-data="avatarStudio()" x-cloak class="studio">
+  <header class="flex items-center justify-between gap-3 mb-6">
+    <div class="flex items-center gap-3">
+      <div
+        class="bg-violet-600 text-white rounded-2xl w-11 h-11 grid place-items-center text-2xl">
+        ✦</div>
+      <div>
+        <h1 class="font-black text-xl sm:text-2xl tracking-tight">Cartoon Avatar
+          Creator</h1>
+        <p class="text-xs text-slate-500">Make a little version of you.</p>
+      </div>
+    </div><button @click="left=!left;render()" class="text-xs p-2"
+      aria-label="Switch handedness">⇄</button><button @click="reset()"
+      class="text-sm font-semibold text-slate-500 p-2">Reset</button>
+  </header>
+  <main class="grid lg:grid-cols-[0.9fr_1.1fr] gap-5 items-start">
+    <section
+      class="preview-pane bg-white rounded-3xl p-4 shadow-sm border border-violet-100">
+      <div class="flex justify-between items-center mb-3"><span
+          class="text-xs font-bold uppercase tracking-widest text-violet-600">Live
+          preview</span>
+        <div class="flex gap-2"><button aria-label="Undo" @click="undo()"
+            :disabled="!history.length"
+            class="rounded-xl bg-slate-100 px-3 py-2 disabled:opacity-30">↶</button><button
+            aria-label="Redo" @click="redo()" :disabled="!future.length"
+            class="rounded-xl bg-slate-100 px-3 py-2 disabled:opacity-30">↷</button>
+        </div>
+      </div>
+      <div class="stage rounded-2xl flex justify-center p-5">
+        <div x-ref="stage"
+          class="aspect-square w-full max-w-[330px] lg:max-w-[440px]"></div>
+      </div>
+      <div class="export-bar"><button @click="random()"
+          class="flex-1 bg-violet-50 text-violet-700 font-bold rounded-xl py-3">⚄
+          Random</button><select x-model="size" aria-label="Export resolution"
+          class="rounded-xl bg-slate-100 px-2 text-sm">
+          <option value="512">512 px</option>
+          <option value="1024">1024 px</option>
+          <option value="2048">2048 px</option>
+        </select><button @click="exportFile('png')"
+          class="flex-1 bg-violet-600 text-white rounded-xl py-3 font-bold">↓
+          PNG</button><button @click="exportFile('svg')"
+          class="flex-1 border border-violet-200 text-violet-700 rounded-xl py-3 font-bold">↓
+          SVG</button></div>
+      <p x-show="notice" x-text="notice" class="text-red-600 text-sm mt-2"></p>
+    </section>
+    <section
+      class="editor-pane bg-white rounded-3xl border border-violet-100 shadow-sm p-4 sm:p-6">
+      <div class="editor-heading flex items-center justify-between">
+        <div>
+          <p
+            class="text-xs font-bold uppercase tracking-widest text-violet-600">
+            Customize</p>
+          <h2 class="text-2xl font-black mt-1">Your character</h2>
+        </div><button @click="left=!left;render()"
+          class="text-xs text-slate-500"
+          x-text="left?'Right-handed layout':'Left-handed layout'"></button>
+      </div>
+      <div class="category-bar" :dir="left?'rtl':'ltr'"><template
+          x-for="c in categories" :key="c[0]"><button @click="choose(c[0])"
+            :aria-pressed="category===c[0]"
+            :class="category===c[0]?'bg-violet-600 text-white':'bg-slate-50 text-slate-600 hover:bg-violet-50'"
+            class="rounded-xl py-2 min-h-14 flex flex-col items-center justify-center gap-1"><span
+              class="text-xl leading-none" x-text="c[2]"></span><span
+              class="text-[10px] font-semibold"
+              x-text="c[1]"></span></button></template></div>
+      <div
+        class="panel-heading flex justify-between items-center border-t pt-4 mb-3">
+        <h3 class="font-bold text-lg" x-text="label"></h3>
+        <div class="flex gap-1 bg-slate-100 rounded-xl p-1"><button
+            @click="panel='styles'"
+            :class="panel==='styles'?'bg-white shadow-sm':''"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold">Styles</button><button
+            x-show="canMove" @click="panel='adjust'"
+            :class="panel==='adjust'?'bg-white shadow-sm':''"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold">Adjust</button>
+        </div>
+      </div>
+      <div class="editor-scroll">
+        <div x-show="panel==='styles'">
+          <p x-show="!options.length" class="text-sm text-slate-500 py-3">
+            Customize this part using the controls below.</p>
+          <div class="style-grid grid gap-2"><template x-for="(a,i) in options"
+              :key="category+'-'+i"><button @click="pick(i)"
+                :aria-label="label+' style '+(i+1)"
+                :class="selected[category]===i?'border-violet-600 ring-2 ring-violet-200 bg-violet-50':'border-slate-100 bg-slate-50'"
+                class="aspect-square rounded-xl border-2 p-1 relative overflow-hidden"><img
+                  :src="thumb(a)" alt=""
+                  class="w-full h-full object-contain"><span
+                  class="absolute bottom-1 right-1 text-[9px] text-slate-500"
+                  x-text="i+1"></span></button></template></div>
+          <div x-show="canColor" class="color-panel mt-5 border-t pt-4">
+            <div class="flex justify-between items-center mb-3">
+              <h4 class="font-bold">Color</h4><label
+                class="flex items-center gap-2 text-xs text-slate-500">Custom
+                <input type="color" :value="color"
+                  @change="paint($event.target.value)"
+                  class="w-9 h-9 rounded-lg"></label>
+            </div>
+            <div class="flex flex-wrap gap-2"><template x-for="c in palette"
+                :key="c"><button @click="paint(c)" :aria-label="'Color '+c"
+                  :style="'background:'+c"
+                  :class="color===c?'ring-2 ring-violet-500 ring-offset-2':''"
+                  class="w-9 h-9 rounded-full border border-black/10"></button></template>
+            </div>
+          </div>
+        </div>
+        <div x-show="panel==='adjust' && canMove" class="space-y-5 py-3">
+          <template
+            x-for="r in [['scale','Scale',0.4,1.8,0.01],['x','Horizontal',-500,500,1],['y','Vertical',-500,500,1]]"
+            :key="r[0]"><label class="block"><span
+                class="flex justify-between text-sm font-semibold"><span
+                  x-text="r[1]"></span><span
+                  x-text="transform[r[0]]"></span></span><input type="range"
+                class="w-full mt-3" :min="r[2]" :max="r[3]" :step="r[4]"
+                :value="transform[r[0]]" @pointerdown="checkpoint()"
+                @input="move(r[0],$event.target.value)"></label></template><button
+            @click="resetTransform()"
+            class="text-violet-700 text-sm font-bold">Reset adjustments</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="text-center text-xs text-slate-400 py-6">Cartoon Avatar Creator
+    · Free & open source</footer>
+</div>

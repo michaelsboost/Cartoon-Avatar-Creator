@@ -1,61 +1,70 @@
-Cartoon Avatar Creator
-===================
+# 🎨 Cartoon Avatar Creator
 
-Just a simple vector-based cartoon avatar creator
+A free, open-source, vector-based avatar creator that lets you design unique cartoon characters directly in your browser.
 
-![](https://raw.githubusercontent.com/michaelsboost/Cartoon-Avatar-Creator/gh-pages/screenshot.png)
+Originally developed in 2018, Cartoon Avatar Creator has been re-engineered with modern web technologies, preserving its original SVG artwork while introducing a responsive editing experience.
 
-Version
--------------
+[![Launch App](https://img.shields.io/badge/Launch-App-7c3aed?style=for-the-badge)](https://michaelsboost.com/Cartoon-Avatar-Creator/)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+[![GitHub](https://img.shields.io/badge/Source-Code-181717?style=for-the-badge&logo=github)](https://github.com/michaelsboost/Cartoon-Avatar-Creator)
 
-0.0.1
+![Cartoon Avatar Creator](imgs/promo.png)
 
-License
--------------
+## ✨ Features
 
-MIT
+- 🎨 189 original SVG design options across 15 customization categories.
+- 👁️ Persistent, real-time avatar preview.
+- 🌈 Custom colors and built-in color palettes.
+- 🎚️ Scale and position adjustments.
+- 🎲 Random avatar generation.
+- ↩️ Undo and redo.
+- 💾 Automatic local saving.
+- 🤚 Left- and right-handed layouts.
+- 📱 Responsive mobile, tablet and desktop interface.
+- 📤 High-resolution PNG and scalable SVG exports.
+- 🔓 Completely free and open source.
 
-Availability
--------------
+## 🚀 Built With
 
-[Online](http://michaelsboost.github.io/Cartoon-Avatar-Creator) and [Android](https://play.google.com/store/apps/details?id=com.webdgap.cartoonavatarcreator)
+- [Tailwind CSS](https://tailwindcss.com/) — Modern responsive styling.
+- [Alpine.js](https://alpinejs.dev/) — Lightweight reactive functionality.
+- JavaScript — Application logic and image exporting.
+- SVG — Scalable vector artwork.
 
-[![Android](https://michaelsboost.github.io/Cartoon-Avatar-Creator/imgs/google-play-badge.png)](https://play.google.com/store/apps/details?id=com.webdgap.cartoonavatarcreator)
+No jQuery or heavy application frameworks.
 
-In the meatime, if you want this as a desktop application you can use
-[WebDGap](http://michaelsboost.github.io/WebDGap)  
+## 🛠️ Getting Started
 
-If you like the Cartoon Avatar Creator you may also like the [Flat Design Character Maker](http://michaelsboost.github.io/Flat-Design-Character-Maker).
+Clone the repository:
 
-[![Flat Design Character Maker](https://raw.githubusercontent.com/michaelsboost/Flat-Design-Character-Maker/gh-pages/screenshot.png)](http://michaelsboost.github.io/Flat-Design-Character-Maker)
+```bash
+git clone https://github.com/michaelsboost/Cartoon-Avatar-Creator.git
+```
 
-Tech
--------------
+Open the standalone `index.html` in your browser, or build the project using its Termux build script if included in your checkout:
 
-Cartoon Avatar Creator uses a number of open source projects to work properly:
+```bash
+bash build-termux.sh
+```
 
-* [JQWidgets](http://www.jqwidgets.com/jquery-widgets-demo/demos/jqxsplitter/index.htm#demos/jqxsplitter/nested-splitters.htm) - Resizable columns
-* [JQuery Mini Colors](https://labs.abeautifulsite.net/jquery-minicolors/) - Color picker
-* [jQuery](http://jquery.com/) - Because the first two libraries abve require it
-* [Normalize](https://github.com/necolas/normalize.css) - A css reset library
-* [saveSvgAsPng](https://github.com/exupero/saveSvgAsPng) - Saves our SVG as a PNG
-* [FileSaver.js](https://github.com/eligrey/FileSaver.js/) - Easy way to save files
-* [SweetAlert2](https://sweetalert2.github.io/) - Stylish alert dialog
-* [TinyColor](https://github.com/bgrins/TinyColor) - Converts color codes
-* [Moveit](https://github.com/Raminsiach/Moveit) - SVG Path Animator
+The build output is written to `dist/`. The standalone CDN-based version requires an internet connection to load its dependencies.
 
-Development
--------------
+## 🤝 Contributing
 
-Want to contribute? Great!  
+Contributions, suggestions, bug reports and pull requests are always welcome. Feel free to fork the project, experiment and make it your own.
 
-The Cartoon Avatar Creator is no longer an active project however you can submit a pull request or simply share the project :)
+## 📜 License
 
-*As of August 11, 2018 The Cartoon Avatar Creator is no longer an active project.
-All updates as of that date and on are solely contributor based implementations.*
+Released under the [MIT License](LICENSE).
 
-Of course the app is free and open source, so you can always fork the project and have fun :)
+## 💜 Support
 
-[![ko-fi](https://az743702.vo.msecnd.net/cdn/kofi2.png?v=0)](https://ko-fi.com/michaelsboost)
+If you enjoy this project, consider starring the repository, sharing it with others or contributing to its development.
 
-If the Cartoon Avatar Creator was at all helpful for you. You can show your appreciation by [Donating via SquareCash](https://cash.me/$michaelsboost) and/or [PayPal](https://www.paypal.me/mikethedj4)
+[![Ko-fi](https://img.shields.io/badge/Support_on-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/michaelsboost)
+
+---
+
+Designed and developed by [Michael Schwartz](https://michaelsboost.com/).
+
+**Free to create. Free to customize. Free to share.**
